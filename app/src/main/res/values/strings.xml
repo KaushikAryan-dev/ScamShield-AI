@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">ScamShield AI</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="cd_scamshield_logo">ScamShield AI Shield Logo</string>
+    <string name="search_bar_hint">Enter phone number or paste suspicious message</string>
+    <string name="action_scan_message">Scan Message</string>
+    <string name="action_check_phone">Check Phone Number</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_scan">Scan</string>
+    <string name="nav_lookup">Lookup</string>
+    <string name="nav_community">Community</string>
+    <string name="nav_profile">Profile</string>
+    <string name="not_enough_verified_info">Not Enough Verified Information.</string>
+    <string name="error_empty_message">Please paste an SMS, WhatsApp message, email, or text to scan.</string>
+    <string name="error_empty_phone">Please enter a valid phone number or helpline shortcode.</string>
+</resources>

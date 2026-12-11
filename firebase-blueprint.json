@@ -1,0 +1,238 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, scan counters, and privacy preferences",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name"
+        },
+        "saveHistoryConsent": {
+          "type": "boolean",
+          "description": "Whether the user consents to saving private scan and lookup history"
+        },
+        "totalScans": {
+          "type": "integer",
+          "description": "Total number of scans and number checks performed"
+        },
+        "reportsSubmitted": {
+          "type": "integer",
+          "description": "Total number of community reports submitted"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "saveHistoryConsent",
+        "totalScans",
+        "reportsSubmitted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ScanHistoryItem": {
+      "title": "ScanHistoryItem",
+      "description": "Private user scan or phone lookup history record",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID"
+        },
+        "entryType": {
+          "type": "string",
+          "enum": ["MESSAGE_SCAN", "PHONE_LOOKUP"],
+          "description": "Whether the entry is a message scan or phone lookup"
+        },
+        "queryText": {
+          "type": "string",
+          "description": "Redacted message snippet or queried phone number"
+        },
+        "riskScore": {
+          "type": "integer",
+          "description": "Risk score from 0 to 100"
+        },
+        "verdict": {
+          "type": "string",
+          "description": "Classification verdict label"
+        },
+        "category": {
+          "type": "string",
+          "description": "Scam or caller category"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short explanation summary"
+        },
+        "phoneNumberNormalized": {
+          "type": "string",
+          "description": "Optional normalized phone number for lookup entries"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "entryType",
+        "queryText",
+        "riskScore",
+        "verdict",
+        "category",
+        "summary",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CommunityPhoneReport": {
+      "title": "CommunityPhoneReport",
+      "description": "Community-submitted review or scam report for a phone number",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "description": "Author Firebase UID"
+        },
+        "authorAlias": {
+          "type": "string",
+          "description": "Anonymized or public community alias"
+        },
+        "normalizedNumber": {
+          "type": "string",
+          "description": "Normalized phone number or helpline code"
+        },
+        "countryName": {
+          "type": "string",
+          "description": "Detected country or region name"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "GOV_IMPERSONATION",
+            "BANK_FRAUD",
+            "OTP_SCAM",
+            "SPAM_TELEMARKETER",
+            "DELIVERY_SCAM",
+            "LEGITIMATE_BUSINESS",
+            "OFFICIAL_HELPLINE",
+            "OTHER"
+          ],
+          "description": "Category of caller behavior"
+        },
+        "scamReport": {
+          "type": "boolean",
+          "description": "True if reporting suspicious or scam activity"
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Trust rating from 1 (untrusted) to 5 (trustworthy)"
+        },
+        "comment": {
+          "type": "string",
+          "description": "Moderated user experience report"
+        },
+        "helpfulCount": {
+          "type": "integer",
+          "description": "Count of helpful votes"
+        },
+        "unhelpfulCount": {
+          "type": "integer",
+          "description": "Count of unhelpful votes"
+        },
+        "moderationStatus": {
+          "type": "string",
+          "enum": ["APPROVED", "FLAGGED"],
+          "description": "Moderation visibility state"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "authorId",
+        "authorAlias",
+        "normalizedNumber",
+        "countryName",
+        "category",
+        "scamReport",
+        "rating",
+        "comment",
+        "helpfulCount",
+        "unhelpfulCount",
+        "moderationStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReportVote": {
+      "title": "ReportVote",
+      "description": "Per-user vote record preventing duplicate votes on a report",
+      "type": "object",
+      "properties": {
+        "voterId": {
+          "type": "string",
+          "description": "Voter Firebase UID"
+        },
+        "voteType": {
+          "type": "string",
+          "enum": ["HELPFUL", "UNHELPFUL"],
+          "description": "Vote direction"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["voterId", "voteType", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private per-user profile and privacy preferences"
+    },
+    "/users/{userId}/scan_history/{scanId}": {
+      "schema": { "$ref": "#/entities/ScanHistoryItem" },
+      "description": "Private per-user scan and number lookup history"
+    },
+    "/phone_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/CommunityPhoneReport" },
+      "description": "Community phone number reports and trust reviews"
+    },
+    "/phone_reports/{reportId}/votes/{voterId}": {
+      "schema": { "$ref": "#/entities/ReportVote" },
+      "description": "Per-user vote tracking on community reports"
+    }
+  }
+}
